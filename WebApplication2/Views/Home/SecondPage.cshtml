@@ -1,0 +1,23 @@
+﻿@model WebApplication2.Models.TimezoneModel
+@section Body{
+    <h3>Выберите часовой пояс:</h3>
+
+    @using (Html.BeginForm("Timezone", "Home"))
+    {
+        <div class="form-group">
+            <select name="SelectedTimezone" class="form-control">
+                <option value="">-- Выберите часовой пояс --</option>
+                <option value="Москва">Москва (UTC+3)</option>
+                <option value="Уфа">Уфа (UTC+5)</option>
+                <option value="Владивосток">Владивосток (UTC+10)</option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Показать время</button>
+    }
+
+    <div class="form-group mt-3">
+        <label>Текущее время:</label>
+        <input type="text" class="form-control" value="@ViewBag.Info" readonly />
+    </div>
+}
