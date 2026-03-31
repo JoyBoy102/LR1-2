@@ -1,0 +1,24 @@
+﻿@section Body
+{
+    <h3>Выберите камеру:</h3>
+
+    @using (Html.BeginForm("GetStream", "Home"))
+    {
+        <div class="form-group">
+            <select name="streamURL" class="form-control">
+                <option value="http://127.0.0.1:8000/stream?index=0">Камера 1</option>
+                <option value="http://127.0.0.1:8000/stream?index=1">Камера 2</option>
+                <option value="http://127.0.0.1:8000/stream?index=2">Камера 3</option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Показать трансляцию с камеры</button>
+    }
+
+    @if (ViewBag.StreamUrl != null)
+    {
+        <div style="margin-top: 20px;">
+            <img src="@ViewBag.StreamUrl" alt="Видеопоток" style="width: 100%; max-width: 800px; border: 1px solid #ddd;" />
+        </div>
+    }
+}

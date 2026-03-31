@@ -1,5 +1,6 @@
 ﻿@model WebApplication2.Models.TimezoneModel
-@section Body{
+@section Body
+{
     <h3>Выберите часовой пояс:</h3>
 
     @using (Html.BeginForm("Timezone", "Home"))
@@ -20,4 +21,8 @@
         <label>Текущее время:</label>
         <input type="text" class="form-control" value="@ViewBag.Info" readonly />
     </div>
+    @using (Html.BeginForm("ThirdLR", "Home"))
+    {
+        <button type="submit" class="btn btn-secondary">Следующая страница</button>
+    }
 }

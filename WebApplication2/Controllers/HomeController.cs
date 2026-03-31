@@ -42,6 +42,22 @@ namespace WebApplication2.Controllers
             return View(new TimezoneModel());
         }
 
+        public ActionResult ThirdLR()
+        {
+            ViewBag.StreamUrl = TempData["StreamUrl"];
+            return View();
+        }
+
+        public ActionResult GetStream(string streamURL)
+        {
+            if (!string.IsNullOrEmpty(streamURL))
+            {
+                TempData["StreamUrl"] = streamURL;
+                return RedirectToAction("ThirdLR");
+            }
+            else return View("ThirdLR");
+        }
+
         public ActionResult TimeZone(TimezoneModel timezoneModel)
         {
             if (ModelState.IsValid)
